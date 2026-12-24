@@ -1,0 +1,1 @@
+Read known code directly. For uncertain Python owners use context-auto ROOT Symbol. Scope searches to exact matches and nearby tests. Expand for correctness. Reuse visible reads. Add regression coverage, run quiet targeted tests, check failures and diff.

@@ -1,0 +1,84 @@
+{
+  "baseline": {
+    "django__django-14373": {
+      "input_tokens": 141672,
+      "cached_input_tokens": 133534,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1154,
+      "reasoning_output_tokens": 0,
+      "total": 142826,
+      "seconds": 58.547715208958834,
+      "commands": 9,
+      "grade": {
+        "passed": 20,
+        "required": 20,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.48281524993944913,
+        "missing": []
+      },
+      "patch_sha256": "c000ebab3f452105ca94a83c36feb4a2db6a1aaccacc7c872934064767561c01"
+    },
+    "django__django-14915": {
+      "input_tokens": 264423,
+      "cached_input_tokens": 254770,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1607,
+      "reasoning_output_tokens": 18,
+      "total": 266030,
+      "seconds": 125.2814371669665,
+      "commands": 13,
+      "find_calls": 0,
+      "grade": {
+        "passed": 24,
+        "required": 24,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.4423512080684304,
+        "missing": []
+      },
+      "patch_sha256": "188076f2a90bde8aeb445a0ba1f5fed84a4c64b28c97bab080144f7ff206030f"
+    }
+  },
+  "candidate": {
+    "django__django-14373": {
+      "input_tokens": 65610,
+      "cached_input_tokens": 59828,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 594,
+      "reasoning_output_tokens": 0,
+      "total": 66204,
+      "seconds": 25.649976250017062,
+      "commands": 3,
+      "grade": {
+        "passed": 20,
+        "required": 20,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.4025006670271978,
+        "missing": []
+      },
+      "patch_sha256": "c0db5ab5088b0655fc9f48a3548290da2b8c3b8cc511d1397be57436bbe662fd"
+    },
+    "django__django-14915": {
+      "input_tokens": 66653,
+      "cached_input_tokens": 60353,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 582,
+      "reasoning_output_tokens": 0,
+      "total": 67235,
+      "seconds": 28.73809987504501,
+      "commands": 4,
+      "find_calls": 0,
+      "grade": {
+        "passed": 24,
+        "required": 24,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.46022170898504555,
+        "missing": []
+      },
+      "patch_sha256": "8c7a4c065dc495959147f0664958630d359278d34f7d46ef0714b3718ca395bd"
+    }
+  }
+}

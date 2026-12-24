@@ -1,0 +1,1 @@
+Batch scoped searches with nearby tests. For exact Python symbols try context-find ROOT Class.method --mode definition (--locate for ranges, --mode focused for local dependencies). Read callers and expand whenever uncertain. Reuse visible unchanged reads. Add regression coverage. Run focused tests quietly or use context-check for verbose unittest. Inspect the diff and failures.

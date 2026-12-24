@@ -1,0 +1,1614 @@
+{
+  "versions": {
+    "python": "3.12.16",
+    "tiktoken": "0.14.0",
+    "rtk": "rtk 1.4.0",
+    "headroom": "0.46.0"
+  },
+  "results": [
+    {
+      "kind": "python",
+      "case": "textwrap.fill",
+      "method": "full",
+      "before": 4429,
+      "after": 4429,
+      "passed": true,
+      "trace": null,
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    {
+      "kind": "python",
+      "case": "textwrap.fill",
+      "method": "window",
+      "before": 4429,
+      "after": 374,
+      "passed": false,
+      "trace": null,
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    {
+      "kind": "python",
+      "case": "textwrap.fill",
+      "method": "symbol",
+      "before": 4429,
+      "after": 125,
+      "passed": false,
+      "trace": null,
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    {
+      "kind": "python",
+      "case": "textwrap.fill",
+      "method": "meter",
+      "before": 4429,
+      "after": 3578,
+      "passed": true,
+      "trace": null,
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    {
+      "kind": "python",
+      "case": "textwrap.fill",
+      "method": "oracle",
+      "before": 4429,
+      "after": 3381,
+      "passed": true,
+      "trace": null,
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    {
+      "kind": "python",
+      "case": "textwrap.fill",
+      "method": "rtk",
+      "before": 4429,
+      "after": 4429,
+      "passed": true,
+      "trace": null,
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    {
+      "kind": "python",
+      "case": "textwrap.fill",
+      "method": "rtk-min",
+      "before": 4429,
+      "after": 3577,
+      "passed": false,
+      "trace": null,
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    {
+      "kind": "python",
+      "case": "textwrap.fill",
+      "method": "rtk-preview",
+      "before": 4429,
+      "after": 650,
+      "passed": false,
+      "trace": null,
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    {
+      "kind": "python",
+      "case": "textwrap.fill",
+      "method": "headroom",
+      "before": 4429,
+      "after": 4429,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    {
+      "kind": "python",
+      "case": "textwrap.fill",
+      "method": "meter+headroom",
+      "before": 4429,
+      "after": 3578,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message"
+      ],
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.mean",
+      "method": "full",
+      "before": 13887,
+      "after": 13887,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.mean",
+      "method": "window",
+      "before": 13887,
+      "after": 375,
+      "passed": false,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.mean",
+      "method": "symbol",
+      "before": 13887,
+      "after": 199,
+      "passed": false,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.mean",
+      "method": "meter",
+      "before": 13887,
+      "after": 1793,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.mean",
+      "method": "oracle",
+      "before": 13887,
+      "after": 711,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.mean",
+      "method": "rtk",
+      "before": 13887,
+      "after": 13887,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.mean",
+      "method": "rtk-min",
+      "before": 13887,
+      "after": 12070,
+      "passed": false,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.mean",
+      "method": "rtk-preview",
+      "before": 13887,
+      "after": 816,
+      "passed": false,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.mean",
+      "method": "headroom",
+      "before": 13887,
+      "after": 13872,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:mixed:1.00"
+      ],
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.mean",
+      "method": "meter+headroom",
+      "before": 13887,
+      "after": 1793,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.median",
+      "method": "full",
+      "before": 13887,
+      "after": 13887,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.median",
+      "method": "window",
+      "before": 13887,
+      "after": 350,
+      "passed": false,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.median",
+      "method": "symbol",
+      "before": 13887,
+      "after": 184,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.median",
+      "method": "meter",
+      "before": 13887,
+      "after": 202,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.median",
+      "method": "oracle",
+      "before": 13887,
+      "after": 174,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.median",
+      "method": "rtk",
+      "before": 13887,
+      "after": 13887,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.median",
+      "method": "rtk-min",
+      "before": 13887,
+      "after": 12070,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.median",
+      "method": "rtk-preview",
+      "before": 13887,
+      "after": 816,
+      "passed": false,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.median",
+      "method": "headroom",
+      "before": 13887,
+      "after": 13872,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:mixed:1.00"
+      ],
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.median",
+      "method": "meter+headroom",
+      "before": 13887,
+      "after": 202,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:shell_small_result_verbatim"
+      ],
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.stdev",
+      "method": "full",
+      "before": 13887,
+      "after": 13887,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.stdev",
+      "method": "window",
+      "before": 13887,
+      "after": 366,
+      "passed": false,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.stdev",
+      "method": "symbol",
+      "before": 13887,
+      "after": 181,
+      "passed": false,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.stdev",
+      "method": "meter",
+      "before": 13887,
+      "after": 2661,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.stdev",
+      "method": "oracle",
+      "before": 13887,
+      "after": 585,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.stdev",
+      "method": "rtk",
+      "before": 13887,
+      "after": 13887,
+      "passed": true,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.stdev",
+      "method": "rtk-min",
+      "before": 13887,
+      "after": 12070,
+      "passed": false,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.stdev",
+      "method": "rtk-preview",
+      "before": 13887,
+      "after": 816,
+      "passed": false,
+      "trace": null,
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.stdev",
+      "method": "headroom",
+      "before": 13887,
+      "after": 13872,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:mixed:1.00"
+      ],
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "statistics.stdev",
+      "method": "meter+headroom",
+      "before": 13887,
+      "after": 2661,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy2",
+      "method": "full",
+      "before": 13512,
+      "after": 13512,
+      "passed": true,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy2",
+      "method": "window",
+      "before": 13512,
+      "after": 343,
+      "passed": false,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy2",
+      "method": "symbol",
+      "before": 13512,
+      "after": 351,
+      "passed": false,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy2",
+      "method": "meter",
+      "before": 13512,
+      "after": 3197,
+      "passed": true,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy2",
+      "method": "oracle",
+      "before": 13512,
+      "after": 863,
+      "passed": true,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy2",
+      "method": "rtk",
+      "before": 13512,
+      "after": 13512,
+      "passed": true,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy2",
+      "method": "rtk-min",
+      "before": 13512,
+      "after": 11815,
+      "passed": false,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy2",
+      "method": "rtk-preview",
+      "before": 13512,
+      "after": 780,
+      "passed": false,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy2",
+      "method": "headroom",
+      "before": 13512,
+      "after": 13512,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy2",
+      "method": "meter+headroom",
+      "before": 13512,
+      "after": 3197,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy",
+      "method": "full",
+      "before": 13512,
+      "after": 13512,
+      "passed": true,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy",
+      "method": "window",
+      "before": 13512,
+      "after": 379,
+      "passed": false,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy",
+      "method": "symbol",
+      "before": 13512,
+      "after": 158,
+      "passed": false,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy",
+      "method": "meter",
+      "before": 13512,
+      "after": 2511,
+      "passed": true,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy",
+      "method": "oracle",
+      "before": 13512,
+      "after": 383,
+      "passed": true,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy",
+      "method": "rtk",
+      "before": 13512,
+      "after": 13512,
+      "passed": true,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy",
+      "method": "rtk-min",
+      "before": 13512,
+      "after": 11815,
+      "passed": true,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy",
+      "method": "rtk-preview",
+      "before": 13512,
+      "after": 780,
+      "passed": false,
+      "trace": null,
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy",
+      "method": "headroom",
+      "before": 13512,
+      "after": 13512,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "shutil.copy",
+      "method": "meter+headroom",
+      "before": 13512,
+      "after": 2511,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "cf66ce85b08ad910dcf69a3aacba077b59c8f1902debe95ceae1167656ca6aef"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsource",
+      "method": "full",
+      "before": 27372,
+      "after": 27372,
+      "passed": true,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsource",
+      "method": "window",
+      "before": 27372,
+      "after": 386,
+      "passed": false,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsource",
+      "method": "symbol",
+      "before": 27372,
+      "after": 97,
+      "passed": false,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsource",
+      "method": "meter",
+      "before": 27372,
+      "after": 4100,
+      "passed": true,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsource",
+      "method": "oracle",
+      "before": 27372,
+      "after": 285,
+      "passed": true,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsource",
+      "method": "rtk",
+      "before": 27372,
+      "after": 27372,
+      "passed": true,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsource",
+      "method": "rtk-min",
+      "before": 27372,
+      "after": 23801,
+      "passed": false,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsource",
+      "method": "rtk-preview",
+      "before": 27372,
+      "after": 716,
+      "passed": false,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsource",
+      "method": "headroom",
+      "before": 27372,
+      "after": 27372,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message"
+      ],
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsource",
+      "method": "meter+headroom",
+      "before": 27372,
+      "after": 4100,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsourcelines",
+      "method": "full",
+      "before": 27372,
+      "after": 27372,
+      "passed": true,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsourcelines",
+      "method": "window",
+      "before": 27372,
+      "after": 360,
+      "passed": false,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsourcelines",
+      "method": "symbol",
+      "before": 27372,
+      "after": 211,
+      "passed": false,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsourcelines",
+      "method": "meter",
+      "before": 27372,
+      "after": 4003,
+      "passed": true,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsourcelines",
+      "method": "oracle",
+      "before": 27372,
+      "after": 760,
+      "passed": true,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsourcelines",
+      "method": "rtk",
+      "before": 27372,
+      "after": 27372,
+      "passed": true,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsourcelines",
+      "method": "rtk-min",
+      "before": 27372,
+      "after": 23801,
+      "passed": false,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsourcelines",
+      "method": "rtk-preview",
+      "before": 27372,
+      "after": 716,
+      "passed": false,
+      "trace": null,
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsourcelines",
+      "method": "headroom",
+      "before": 27372,
+      "after": 27372,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message"
+      ],
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "inspect.getsourcelines",
+      "method": "meter+headroom",
+      "before": 27372,
+      "after": 4003,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.get_close_matches",
+      "method": "full",
+      "before": 20445,
+      "after": 20445,
+      "passed": true,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.get_close_matches",
+      "method": "window",
+      "before": 20445,
+      "after": 372,
+      "passed": false,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.get_close_matches",
+      "method": "symbol",
+      "before": 20445,
+      "after": 451,
+      "passed": false,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.get_close_matches",
+      "method": "meter",
+      "before": 20445,
+      "after": 7440,
+      "passed": true,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.get_close_matches",
+      "method": "oracle",
+      "before": 20445,
+      "after": 7325,
+      "passed": true,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.get_close_matches",
+      "method": "rtk",
+      "before": 20445,
+      "after": 20445,
+      "passed": true,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.get_close_matches",
+      "method": "rtk-min",
+      "before": 20445,
+      "after": 16612,
+      "passed": false,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.get_close_matches",
+      "method": "rtk-preview",
+      "before": 20445,
+      "after": 992,
+      "passed": false,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.get_close_matches",
+      "method": "headroom",
+      "before": 20445,
+      "after": 20445,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.get_close_matches",
+      "method": "meter+headroom",
+      "before": 20445,
+      "after": 7440,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.unified_diff",
+      "method": "full",
+      "before": 20445,
+      "after": 20445,
+      "passed": true,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.unified_diff",
+      "method": "window",
+      "before": 20445,
+      "after": 381,
+      "passed": false,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.unified_diff",
+      "method": "symbol",
+      "before": 20445,
+      "after": 734,
+      "passed": false,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.unified_diff",
+      "method": "meter",
+      "before": 20445,
+      "after": 8064,
+      "passed": true,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.unified_diff",
+      "method": "oracle",
+      "before": 20445,
+      "after": 7606,
+      "passed": true,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.unified_diff",
+      "method": "rtk",
+      "before": 20445,
+      "after": 20445,
+      "passed": true,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.unified_diff",
+      "method": "rtk-min",
+      "before": 20445,
+      "after": 16612,
+      "passed": false,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.unified_diff",
+      "method": "rtk-preview",
+      "before": 20445,
+      "after": 992,
+      "passed": false,
+      "trace": null,
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.unified_diff",
+      "method": "headroom",
+      "before": 20445,
+      "after": 20445,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "difflib.unified_diff",
+      "method": "meter+headroom",
+      "before": 20445,
+      "after": 8064,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7"
+    },
+    {
+      "kind": "python",
+      "case": "ast.literal_eval",
+      "method": "full",
+      "before": 14115,
+      "after": 14115,
+      "passed": true,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.literal_eval",
+      "method": "window",
+      "before": 14115,
+      "after": 401,
+      "passed": false,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.literal_eval",
+      "method": "symbol",
+      "before": 14115,
+      "after": 556,
+      "passed": false,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.literal_eval",
+      "method": "meter",
+      "before": 14115,
+      "after": 753,
+      "passed": true,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.literal_eval",
+      "method": "oracle",
+      "before": 14115,
+      "after": 735,
+      "passed": true,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.literal_eval",
+      "method": "rtk",
+      "before": 14115,
+      "after": 14115,
+      "passed": true,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.literal_eval",
+      "method": "rtk-min",
+      "before": 14115,
+      "after": 13426,
+      "passed": false,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.literal_eval",
+      "method": "rtk-preview",
+      "before": 14115,
+      "after": 819,
+      "passed": false,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.literal_eval",
+      "method": "headroom",
+      "before": 14115,
+      "after": 14115,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.literal_eval",
+      "method": "meter+headroom",
+      "before": 14115,
+      "after": 753,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:error_output"
+      ],
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.get_source_segment",
+      "method": "full",
+      "before": 14115,
+      "after": 14115,
+      "passed": true,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.get_source_segment",
+      "method": "window",
+      "before": 14115,
+      "after": 308,
+      "passed": false,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.get_source_segment",
+      "method": "symbol",
+      "before": 14115,
+      "after": 309,
+      "passed": false,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.get_source_segment",
+      "method": "meter",
+      "before": 14115,
+      "after": 509,
+      "passed": true,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.get_source_segment",
+      "method": "oracle",
+      "before": 14115,
+      "after": 389,
+      "passed": true,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.get_source_segment",
+      "method": "rtk",
+      "before": 14115,
+      "after": 14115,
+      "passed": true,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.get_source_segment",
+      "method": "rtk-min",
+      "before": 14115,
+      "after": 13426,
+      "passed": true,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.get_source_segment",
+      "method": "rtk-preview",
+      "before": 14115,
+      "after": 819,
+      "passed": false,
+      "trace": null,
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.get_source_segment",
+      "method": "headroom",
+      "before": 14115,
+      "after": 14115,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:protected:recent_code"
+      ],
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "python",
+      "case": "ast.get_source_segment",
+      "method": "meter+headroom",
+      "before": 14115,
+      "after": 509,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:shell_small_result_verbatim"
+      ],
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "kind": "json",
+      "case": "50",
+      "method": "full",
+      "before": 1351,
+      "after": 1351,
+      "passed": true,
+      "trace": null,
+      "sha256": "4c748494821d4ab2691ac3460a9f5a5336ce0832a007d857071aa981bdb36a3d"
+    },
+    {
+      "kind": "json",
+      "case": "50",
+      "method": "meter",
+      "before": 1351,
+      "after": 66,
+      "passed": true,
+      "trace": null,
+      "sha256": "4c748494821d4ab2691ac3460a9f5a5336ce0832a007d857071aa981bdb36a3d"
+    },
+    {
+      "kind": "json",
+      "case": "50",
+      "method": "field-filter",
+      "before": 1351,
+      "after": 59,
+      "passed": true,
+      "trace": null,
+      "sha256": "4c748494821d4ab2691ac3460a9f5a5336ce0832a007d857071aa981bdb36a3d"
+    },
+    {
+      "kind": "json",
+      "case": "50",
+      "method": "headroom",
+      "before": 1351,
+      "after": 565,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:smart_crusher:0.25"
+      ],
+      "sha256": "4c748494821d4ab2691ac3460a9f5a5336ce0832a007d857071aa981bdb36a3d"
+    },
+    {
+      "kind": "json",
+      "case": "50",
+      "method": "meter+headroom",
+      "before": 1351,
+      "after": 66,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:shell_small_result_verbatim"
+      ],
+      "sha256": "4c748494821d4ab2691ac3460a9f5a5336ce0832a007d857071aa981bdb36a3d"
+    },
+    {
+      "kind": "logs",
+      "case": "50",
+      "method": "full",
+      "before": 649,
+      "after": 649,
+      "passed": true,
+      "trace": null,
+      "sha256": "d70809816234db9a31e7e88ccbdf89e78f3549c0c42d388b234e010f908faf56"
+    },
+    {
+      "kind": "logs",
+      "case": "50",
+      "method": "meter",
+      "before": 649,
+      "after": 166,
+      "passed": true,
+      "trace": null,
+      "sha256": "d70809816234db9a31e7e88ccbdf89e78f3549c0c42d388b234e010f908faf56"
+    },
+    {
+      "kind": "logs",
+      "case": "50",
+      "method": "grep",
+      "before": 649,
+      "after": 39,
+      "passed": true,
+      "trace": null,
+      "sha256": "d70809816234db9a31e7e88ccbdf89e78f3549c0c42d388b234e010f908faf56"
+    },
+    {
+      "kind": "logs",
+      "case": "50",
+      "method": "headroom",
+      "before": 649,
+      "after": 649,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message"
+      ],
+      "sha256": "d70809816234db9a31e7e88ccbdf89e78f3549c0c42d388b234e010f908faf56"
+    },
+    {
+      "kind": "logs",
+      "case": "50",
+      "method": "meter+headroom",
+      "before": 649,
+      "after": 166,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:shell_small_result_verbatim"
+      ],
+      "sha256": "d70809816234db9a31e7e88ccbdf89e78f3549c0c42d388b234e010f908faf56"
+    },
+    {
+      "kind": "json",
+      "case": "250",
+      "method": "full",
+      "before": 6751,
+      "after": 6751,
+      "passed": true,
+      "trace": null,
+      "sha256": "33d978e3988cfb63c11264b44a18cbda03874ae646298fa2448ba4302df639f0"
+    },
+    {
+      "kind": "json",
+      "case": "250",
+      "method": "meter",
+      "before": 6751,
+      "after": 66,
+      "passed": true,
+      "trace": null,
+      "sha256": "33d978e3988cfb63c11264b44a18cbda03874ae646298fa2448ba4302df639f0"
+    },
+    {
+      "kind": "json",
+      "case": "250",
+      "method": "field-filter",
+      "before": 6751,
+      "after": 59,
+      "passed": true,
+      "trace": null,
+      "sha256": "33d978e3988cfb63c11264b44a18cbda03874ae646298fa2448ba4302df639f0"
+    },
+    {
+      "kind": "json",
+      "case": "250",
+      "method": "headroom",
+      "before": 6751,
+      "after": 2765,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:smart_crusher:0.24"
+      ],
+      "sha256": "33d978e3988cfb63c11264b44a18cbda03874ae646298fa2448ba4302df639f0"
+    },
+    {
+      "kind": "json",
+      "case": "250",
+      "method": "meter+headroom",
+      "before": 6751,
+      "after": 66,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:shell_small_result_verbatim"
+      ],
+      "sha256": "33d978e3988cfb63c11264b44a18cbda03874ae646298fa2448ba4302df639f0"
+    },
+    {
+      "kind": "logs",
+      "case": "250",
+      "method": "full",
+      "before": 3249,
+      "after": 3249,
+      "passed": true,
+      "trace": null,
+      "sha256": "a17092da2846ad75cdac5365c30c512974febd8eb9d28f353cd2e2c430c77769"
+    },
+    {
+      "kind": "logs",
+      "case": "250",
+      "method": "meter",
+      "before": 3249,
+      "after": 166,
+      "passed": true,
+      "trace": null,
+      "sha256": "a17092da2846ad75cdac5365c30c512974febd8eb9d28f353cd2e2c430c77769"
+    },
+    {
+      "kind": "logs",
+      "case": "250",
+      "method": "grep",
+      "before": 3249,
+      "after": 39,
+      "passed": true,
+      "trace": null,
+      "sha256": "a17092da2846ad75cdac5365c30c512974febd8eb9d28f353cd2e2c430c77769"
+    },
+    {
+      "kind": "logs",
+      "case": "250",
+      "method": "headroom",
+      "before": 3249,
+      "after": 3249,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message"
+      ],
+      "sha256": "a17092da2846ad75cdac5365c30c512974febd8eb9d28f353cd2e2c430c77769"
+    },
+    {
+      "kind": "logs",
+      "case": "250",
+      "method": "meter+headroom",
+      "before": 3249,
+      "after": 166,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:shell_small_result_verbatim"
+      ],
+      "sha256": "a17092da2846ad75cdac5365c30c512974febd8eb9d28f353cd2e2c430c77769"
+    },
+    {
+      "kind": "json",
+      "case": "1500",
+      "method": "full",
+      "before": 41001,
+      "after": 41001,
+      "passed": true,
+      "trace": null,
+      "sha256": "523ddc8fd1048eab70471ce490768a8e989d2e6dee2fdd047a239586d750ff1d"
+    },
+    {
+      "kind": "json",
+      "case": "1500",
+      "method": "meter",
+      "before": 41001,
+      "after": 68,
+      "passed": true,
+      "trace": null,
+      "sha256": "523ddc8fd1048eab70471ce490768a8e989d2e6dee2fdd047a239586d750ff1d"
+    },
+    {
+      "kind": "json",
+      "case": "1500",
+      "method": "field-filter",
+      "before": 41001,
+      "after": 60,
+      "passed": true,
+      "trace": null,
+      "sha256": "523ddc8fd1048eab70471ce490768a8e989d2e6dee2fdd047a239586d750ff1d"
+    },
+    {
+      "kind": "json",
+      "case": "1500",
+      "method": "headroom",
+      "before": 41001,
+      "after": 17016,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:smart_crusher:0.24"
+      ],
+      "sha256": "523ddc8fd1048eab70471ce490768a8e989d2e6dee2fdd047a239586d750ff1d"
+    },
+    {
+      "kind": "json",
+      "case": "1500",
+      "method": "meter+headroom",
+      "before": 41001,
+      "after": 68,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:shell_small_result_verbatim"
+      ],
+      "sha256": "523ddc8fd1048eab70471ce490768a8e989d2e6dee2fdd047a239586d750ff1d"
+    },
+    {
+      "kind": "logs",
+      "case": "1500",
+      "method": "full",
+      "before": 19499,
+      "after": 19499,
+      "passed": true,
+      "trace": null,
+      "sha256": "4773d18d6746cd8a1ba44aa3cc611c131fe8883a6695cf05b70b8153ad6ce83e"
+    },
+    {
+      "kind": "logs",
+      "case": "1500",
+      "method": "meter",
+      "before": 19499,
+      "after": 171,
+      "passed": true,
+      "trace": null,
+      "sha256": "4773d18d6746cd8a1ba44aa3cc611c131fe8883a6695cf05b70b8153ad6ce83e"
+    },
+    {
+      "kind": "logs",
+      "case": "1500",
+      "method": "grep",
+      "before": 19499,
+      "after": 39,
+      "passed": true,
+      "trace": null,
+      "sha256": "4773d18d6746cd8a1ba44aa3cc611c131fe8883a6695cf05b70b8153ad6ce83e"
+    },
+    {
+      "kind": "logs",
+      "case": "1500",
+      "method": "headroom",
+      "before": 19499,
+      "after": 19499,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message"
+      ],
+      "sha256": "4773d18d6746cd8a1ba44aa3cc611c131fe8883a6695cf05b70b8153ad6ce83e"
+    },
+    {
+      "kind": "logs",
+      "case": "1500",
+      "method": "meter+headroom",
+      "before": 19499,
+      "after": 171,
+      "passed": true,
+      "trace": [
+        "router:protected:user_message",
+        "router:shell_small_result_verbatim"
+      ],
+      "sha256": "4773d18d6746cd8a1ba44aa3cc611c131fe8883a6695cf05b70b8153ad6ce83e"
+    }
+  ],
+  "repeat_tokens": 744,
+  "guide_tokens": 109
+}

@@ -1,0 +1,22 @@
+# Improving context efficiency without losing repair evidence
+
+The product goal is fewer resources per **correct repair**. The primary measurements are paired test outcomes, input split into fresh and cached tokens, output tokens, turns and wall time. A file excerpt can be a poor choice even if it saves 95% of a read. It might remove the line that explains the bug and trigger more searches.
+
+## What the current research changes
+
+These are reported results from separate experiments. Most research links are preprints. Their models, budgets, tasks and denominators differ. None is a direct head-to-head result for Pym Context.
+
+| Layer | Evidence | Decision in this repository |
+|---|---|---|
+| Find files | Agentic-Grep ranks current matches using trajectory feedback and tracks previously viewed evidence. It reports 10% fewer tokens than plain grep on SWE-bench Verified. [Agentic-Grep](https://arxiv.org/abs/2612.13150) | Rank rare issue terms and exact declarations directly against local source. Offer explicit selection hashes for repeated reads. No trained reranker or implicit session memory. |
+| Select granularity | CQ2-CARE found that spending a fixed budget on verbatim files beat three compressors by 6.3 percentage points on 300 SWE-rebench issues in its comparison. [Whole-file selection](https://arxiv.org/abs/2610.21073) | Compare full files, windows expanded to function boundaries, and an adaptive mode that includes small or mostly covered files. A complete file can still be the wrong file. |
+| Prune content | SWE-Pruner reports 23–54% token reduction on agent tasks. Its Pro successor uses internal model representations. [SWE-Pruner](https://arxiv.org/abs/2601.16746) · [SWE-Pruner Pro](https://arxiv.org/abs/2607.18213) | Preserve exact source in selected ranges. Keep narrowing optional. The Codex CLI harness has no hidden-state interface to reproduce the Pro head. |
+| Shape outputs | RTK rewrites commands. Headroom transforms structured content and can retrieve originals. Context Mode keeps large results in a local sandbox with searchable storage. [RTK](https://github.com/rtk-ai/rtk) · [Headroom](https://github.com/headroomlabs-ai/headroom) · [Context Mode](https://github.com/mksglu/context-mode) | Prefer the known field predicate or a scoped search when available. Do not stack a second proxy by default. The [local pilot](results/pilot.md) showed more session tokens with both proxy-style approaches on two tasks, too little evidence to generalize. |
+| Cache and history | Removing older observations raised cost by 38–116% at one simulated cache discount. Summarization can drop facts required for continuation. [Prefix caching](https://arxiv.org/abs/2611.22238) · [Compact-Bench](https://arxiv.org/abs/2610.31710) | Leave history intact. Skip a read only while the original evidence is available. Hash the displayed path and text, re-read after compaction, and invalidate on change. This does not manipulate provider caches. |
+| Tools and turns | Deferred tool loading can reduce a large tool catalog. Structure-aware retrieval can also add costly calls. [Anthropic tool search](https://www.anthropic.com/research/advanced-tool-use) · [Cost attribution](https://arxiv.org/abs/2609.22114) · [Coding-agent behavior study](https://arxiv.org/abs/2609.30725) | Use a shell CLI and short opt-in instructions. Batch independent reads. Do not modify global tool permissions, hide tools or skip necessary tests. |
+
+## How to use the findings
+
+If the owner is known, read the relevant implementation and tests together. Skip repository ranking. If ownership is unclear, use the issue title and exact identifiers for discovery. Check a second source such as callers, test failures or a stack trace. Follow new evidence when it conflicts with the ranking. Use entire files to review cross-cutting invariants, decorators and state. Test the behavior after editing.
+
+**Next decision gate.** Freeze the prompts before a fresh live run. Alternate vanilla, batching alone and batching with optional retrieval across identical clean base commits. Separate model, provider and test setup failures. Record every attempted task and count retries. Compare paired regressions before token or speed gains. A candidate losing a previously solved issue needs failure analysis before promotion. Use repeated seeds or runs where possible. Report total resources divided by successful repairs, paired differences and uncertainty. No claim of equal accuracy follows from static coverage or a small number of ties.

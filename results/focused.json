@@ -1,0 +1,68 @@
+{
+  "selection": {
+    "statistics": {
+      "full": 13900,
+      "full_ms": 4.6,
+      "original": 1502,
+      "original_ms": 6.55,
+      "locate": 6,
+      "definition": 216,
+      "definition_ms": 5.39,
+      "focused": 1796,
+      "focused_ms": 3.05,
+      "repeat": 19
+    },
+    "textwrap": {
+      "full": 4441,
+      "full_ms": 1.62,
+      "original": 1455,
+      "original_ms": 2.57,
+      "locate": 7,
+      "definition": 143,
+      "definition_ms": 1.72,
+      "focused": 3582,
+      "focused_ms": 1.68,
+      "repeat": 20
+    },
+    "ast": {
+      "full": 14128,
+      "full_ms": 4.9,
+      "original": 1515,
+      "original_ms": 11.31,
+      "locate": 6,
+      "definition": 214,
+      "definition_ms": 11.31,
+      "focused": 200,
+      "focused_ms": 5.51,
+      "repeat": 20
+    },
+    "difflib": {
+      "full": 20460,
+      "full_ms": 6.95,
+      "original": 1742,
+      "original_ms": 9.14,
+      "locate": 8,
+      "definition": 6911,
+      "definition_ms": 8.41,
+      "focused": 6983,
+      "focused_ms": 5.36,
+      "repeat": 21
+    },
+    "shutil": {
+      "full": 13526,
+      "full_ms": 4.7,
+      "original": 2068,
+      "original_ms": 8.74,
+      "locate": 7,
+      "definition": 575,
+      "definition_ms": 7.82,
+      "focused": 4808,
+      "focused_ms": 5.34,
+      "repeat": 21
+    }
+  },
+  "tests": [
+    549,
+    16
+  ]
+}

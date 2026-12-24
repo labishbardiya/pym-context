@@ -1,0 +1,1 @@
+Batch scoped lookups. Read exact definitions and nearby tests once. Expand for callers, dependencies or uncertainty. Skip broad listings. Run focused tests quietly, preserve failures and exit codes. Check the diff and add regression coverage.

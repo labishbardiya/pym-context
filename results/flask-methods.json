@@ -1,0 +1,14 @@
+{
+  "class": {
+    "queries": 263,
+    "tokens": 1662257,
+    "median_selector_ms": 1.014,
+    "methods_present": 263
+  },
+  "method": {
+    "queries": 263,
+    "tokens": 85366,
+    "median_selector_ms": 0.756,
+    "methods_present": 263
+  }
+}

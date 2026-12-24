@@ -1,0 +1,102 @@
+[
+  {
+    "module": "statistics",
+    "tokens": 13902,
+    "ms": 29.5
+  },
+  {
+    "module": "statistics",
+    "tokens": 21,
+    "ms": 24.0
+  },
+  {
+    "module": "statistics",
+    "tokens": 13902,
+    "ms": 25.5
+  },
+  {
+    "module": "statistics",
+    "tokens": 13910,
+    "ms": 25.3
+  },
+  {
+    "module": "textwrap",
+    "tokens": 4442,
+    "ms": 22.7
+  },
+  {
+    "module": "textwrap",
+    "tokens": 21,
+    "ms": 21.7
+  },
+  {
+    "module": "textwrap",
+    "tokens": 4442,
+    "ms": 24.1
+  },
+  {
+    "module": "textwrap",
+    "tokens": 4450,
+    "ms": 22.8
+  },
+  {
+    "module": "ast",
+    "tokens": 14130,
+    "ms": 26.6
+  },
+  {
+    "module": "ast",
+    "tokens": 22,
+    "ms": 24.4
+  },
+  {
+    "module": "ast",
+    "tokens": 14130,
+    "ms": 27.6
+  },
+  {
+    "module": "ast",
+    "tokens": 14138,
+    "ms": 26.4
+  },
+  {
+    "module": "difflib",
+    "tokens": 20462,
+    "ms": 28.0
+  },
+  {
+    "module": "difflib",
+    "tokens": 24,
+    "ms": 24.5
+  },
+  {
+    "module": "difflib",
+    "tokens": 20462,
+    "ms": 28.2
+  },
+  {
+    "module": "difflib",
+    "tokens": 20470,
+    "ms": 28.6
+  },
+  {
+    "module": "shutil",
+    "tokens": 13527,
+    "ms": 25.9
+  },
+  {
+    "module": "shutil",
+    "tokens": 23,
+    "ms": 24.3
+  },
+  {
+    "module": "shutil",
+    "tokens": 13527,
+    "ms": 25.6
+  },
+  {
+    "module": "shutil",
+    "tokens": 13535,
+    "ms": 25.1
+  }
+]

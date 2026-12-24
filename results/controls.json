@@ -1,0 +1,344 @@
+{
+  "17087": {
+    "red": {
+      "passed": 53,
+      "required": 54,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.36537366604898125,
+      "missing": [
+        "test_serialize_nested_class_method (migrations.test_writer.WriterTests.test_serialize_nested_class_method)"
+      ]
+    },
+    "green": {
+      "passed": 54,
+      "required": 54,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.3744771669153124,
+      "missing": []
+    },
+    "base": "4a72da71001f154ea60906a2f74898d32b7322a7"
+  },
+  "14915": {
+    "red": {
+      "passed": 23,
+      "required": 24,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.5382390000158921,
+      "missing": [
+        "test_choice_value_hash (model_forms.test_modelchoicefield.ModelChoiceFieldTests)"
+      ]
+    },
+    "green": {
+      "passed": 24,
+      "required": 24,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.44440579204820096,
+      "missing": []
+    },
+    "base": "903aaa35e5ceaa33bfc9b19b7f6da65ce5a91dd4"
+  },
+  "16255": {
+    "red": {
+      "passed": 36,
+      "required": 37,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.43874487502034754,
+      "missing": [
+        "test_callable_sitemod_no_items (sitemaps_tests.test_http.HTTPSitemapTests)"
+      ]
+    },
+    "green": {
+      "passed": 37,
+      "required": 37,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.4312515000347048,
+      "missing": []
+    },
+    "base": "444b6da7cc229a58a2c476a52e45233001dc7073"
+  },
+  "15103": {
+    "red": {
+      "passed": 17,
+      "required": 19,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.6401835000142455,
+      "missing": [
+        "test_json_script_without_id (utils_tests.test_html.TestUtilsHtml)",
+        "test_without_id (template_tests.filter_tests.test_json_script.JsonScriptTests)"
+      ]
+    },
+    "green": {
+      "passed": 19,
+      "required": 19,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.2678064170759171,
+      "missing": []
+    },
+    "base": "dd528cb2cefc0db8b91a7ff0a2bc87305b976597"
+  },
+  "15731": {
+    "red": {
+      "passed": 58,
+      "required": 59,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.40422137500718236,
+      "missing": [
+        "test_manager_method_signature (basic.tests.ManagerTest)"
+      ]
+    },
+    "green": {
+      "passed": 59,
+      "required": 59,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.3985087920445949,
+      "missing": []
+    },
+    "base": "93cedc82f29076c824d476354527af1150888e4f"
+  },
+  "16485": {
+    "red": {
+      "passed": 9,
+      "required": 10,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.36131008295342326,
+      "missing": [
+        "test_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests.test_zero_values)"
+      ]
+    },
+    "green": {
+      "passed": 10,
+      "required": 10,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.36343904200475663,
+      "missing": []
+    },
+    "base": "39f83765e12b0e5d260b7939fc3fe281d879b279"
+  },
+  "14373": {
+    "red": {
+      "passed": 19,
+      "required": 20,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.44889191596303135,
+      "missing": [
+        "test_Y_format_year_before_1000 (utils_tests.test_dateformat.DateFormatTests)"
+      ]
+    },
+    "green": {
+      "passed": 20,
+      "required": 20,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.34986991703044623,
+      "missing": []
+    },
+    "base": "b1a4b1f0bdf05adbd3dc4dde14228e68da54c1a3"
+  },
+  "16667": {
+    "red": {
+      "passed": 24,
+      "required": 26,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.38962679193355143,
+      "missing": [
+        "test_form_field (forms_tests.field_tests.test_datefield.DateFieldTest.test_form_field)",
+        "test_value_from_datadict (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_from_datadict)"
+      ]
+    },
+    "green": {
+      "passed": 26,
+      "required": 26,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.3947686249157414,
+      "missing": []
+    },
+    "base": "02c356f2f3945b8075735d485c3cf48cad991011"
+  },
+  "16819": {
+    "red": {
+      "passed": 38,
+      "required": 39,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.5990131250000008,
+      "missing": [
+        "test_add_remove_index (migrations.test_optimizer.OptimizerTests.test_add_remove_index)"
+      ]
+    },
+    "green": {
+      "passed": 39,
+      "required": 39,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.3780550410000014,
+      "missing": []
+    },
+    "base": "0b0998dc151feb77068e2387c34cc50ef6b356ae"
+  },
+  "16642": {
+    "red": {
+      "passed": 21,
+      "required": 22,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 1.5822352500000108,
+      "missing": [
+        "If compressed responses are served with the uncompressed Content-Type"
+      ]
+    },
+    "green": {
+      "passed": 22,
+      "required": 22,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 2.941912541999997,
+      "missing": []
+    },
+    "base": "fbe850106b2e4b85f838219cb9e1df95fba6c164"
+  },
+  "16877": {
+    "red": {
+      "passed": 0,
+      "required": 4,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.3503815829999999,
+      "missing": [
+        "test_autoescape_off (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_autoescape_off)",
+        "test_basic (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_basic)",
+        "test_chain_join (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_chain_join)"
+      ]
+    },
+    "green": {
+      "passed": 4,
+      "required": 4,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.3644692920000008,
+      "missing": []
+    },
+    "base": "98f6ada0e2058d67d91fb6c16482411ec2ca0967"
+  },
+  "16595": {
+    "red": {
+      "passed": 37,
+      "required": 38,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.35609929099996407,
+      "missing": [
+        "test_alter_alter_field (migrations.test_optimizer.OptimizerTests.test_alter_alter_field)"
+      ]
+    },
+    "green": {
+      "passed": 38,
+      "required": 38,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.3544558749999851,
+      "missing": []
+    },
+    "base": "f9fe062de5fc0896d6bbbf3f260b5c44473b3c77"
+  },
+  "16502": {
+    "red": {
+      "passed": 4,
+      "required": 5,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.3550953750000003,
+      "missing": [
+        "test_no_body_returned_for_head_requests (servers.test_basehttp.WSGIRequestHandlerTestCase.test_no_body_returned_for_head_requests)"
+      ]
+    },
+    "green": {
+      "passed": 5,
+      "required": 5,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.35492229200000036,
+      "missing": []
+    },
+    "base": "246eb4836a6fb967880f838aa0d22ecfdca8b6f1"
+  },
+  "16950": {
+    "red": {
+      "passed": 3,
+      "required": 4,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.4066391249999697,
+      "missing": [
+        "If form data is provided, a parent's auto-generated alternate key is"
+      ]
+    },
+    "green": {
+      "passed": 4,
+      "required": 4,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.4124722089999864,
+      "missing": []
+    },
+    "base": "f64fd47a7627ed6ffe2df2a32ded6ee528a784eb"
+  },
+  "16899": {
+    "red": {
+      "passed": 54,
+      "required": 56,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.6248316669999667,
+      "missing": [
+        "test_nonexistent_field (admin_checks.tests.SystemChecksTestCase.test_nonexistent_field)",
+        "test_nonexistent_field_on_inline (admin_checks.tests.SystemChecksTestCase.test_nonexistent_field_on_inline)"
+      ]
+    },
+    "green": {
+      "passed": 56,
+      "required": 56,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.44836229200006983,
+      "missing": []
+    },
+    "base": "d3d173425fc0a1107836da5b4567f1c88253191b"
+  },
+  "16569": {
+    "red": {
+      "passed": 111,
+      "required": 113,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.6040396660000003,
+      "missing": [
+        "test_disable_delete_extra_formset_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_disable_delete_extra_formset_forms)",
+        "test_disable_delete_extra_formset_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_disable_delete_extra_formset_forms)"
+      ]
+    },
+    "green": {
+      "passed": 113,
+      "required": 113,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.5898998329999996,
+      "missing": []
+    },
+    "base": "278881e37619278789942513916acafaa88d26f3"
+  }
+}
