@@ -68,6 +68,15 @@ When the method exceeds the budget, the second query returns an inclusive range 
 selection_state.py:27-41 (locations only, read these ranges or increase --chars)
 ```
 
+## Map an issue before the first agent turn
+
+```sh
+pym-context . 'Check SelectionState and source_ranges' --brief
+pym-context . - --brief < issue.txt
+```
+
+The experimental Python issue map emits up to three local declaration locations in 320 characters. It skips repeated names and may return nothing. Review the output before including it in a prompt. These are leads for inspection, never evidence of the correct fix. The command reads the issue and local Python sources without calling a model. Agent setup does not inject hints automatically.
+
 ## Optional language support
 
 Python files use the standard library. For JavaScript, JSX, TypeScript, TSX, Go and Rust, install the optional structural parser. In a checkout with your virtual environment active, run the following.

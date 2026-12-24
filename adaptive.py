@@ -115,8 +115,23 @@ def main():
         action="store_true",
         help="List declaration names and line ranges for a known file",
     )
+    parser.add_argument(
+        "--brief",
+        action="store_true",
+        help="Show a few unambiguous Python declarations from an issue. Use - to read issue text from stdin.",
+    )
     args = parser.parse_args()
     try:
+        if args.brief:
+            from issue_brief import brief
+
+            if not args.root.is_dir() or args.outline or not args.query:
+                parser.error("--brief needs a directory and an issue or -")
+            text = sys.stdin.read() if args.query == "-" else args.query
+            hints = brief(args.root, text, min(args.chars, 320))
+            if hints:
+                print(hints)
+            return
         print(
             route(
                 args.root, args.query, args.chars, args.limit, show_outline=args.outline

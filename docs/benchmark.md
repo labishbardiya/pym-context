@@ -34,3 +34,9 @@ The [earlier run guide](../VERIFIED.md) describes how to capture agent events. L
 Copy `bench_discovery.py` outside the checkout, then run it with the Python interpreter from each installed wheel's virtual environment. This avoids importing the current source by accident. The fixture generates 60 eligible files and 500 files under node_modules, five ambiguous owners and one sibling dependency. It checks for ambiguity, counts source reads and reports a median over 12 iterations.
 
 On a local Mac, the 0.3.0 wheel opened 120 files per lookup and missed the sibling dependency. The 0.4.0 wheel opened 60 and included the sibling. Local medians were 22.60 and 1.41 ms respectively. The fixture intentionally stresses excluded directories and does not predict end-to-end model latency.
+
+## Issue-map experiment
+
+A follow-up tests an explicit retrieval step. Its [brief profile](../profiles/brief.md) uses the same issue prompt plus a local invocation of `pym-context . - --brief` before generation. Its only inputs are the issue statement and unpatched repository. The reader has no access to reference edits through its arguments. The harness appends the returned file locations if present. Time includes the scan. Codex's usage counters include the appended text. This experiment changes both profile text and hint delivery. It does not isolate the value of either one.
+
+For a disposable checkout prepared as in [the run guide](../VERIFIED.md), put the brief profile in the isolated meter home's AGENTS.md, install the CLI on PATH, and add `--brief` to `verified.py capture meter`. This runs a real, usage-consuming model attempt. Run the other arms without the flag. The comparison is a native evaluation unless predictions are separately graded by the official harness.

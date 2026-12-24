@@ -171,3 +171,27 @@ class Pipeline(unittest.TestCase):
             check=True,
         )
         self.assertEqual(result.stdout, b"x" * 4200000)
+
+    def test_issue_map_is_selective(self):
+        from issue_brief import brief
+
+        (self.root / "source.py").write_text(
+            "@decorator\nclass SomeWidget: pass\ndef run_report(): pass\n"
+        )
+        (self.root / "other.py").write_text("def run_report(): pass\n")
+        (self.root / "bad\nname.py").write_text("def do_extra(): pass\n")
+        prompt = "SomeWidget run_report do_extra missing_value"
+        self.assertEqual(brief(self.root, prompt), "source.py:1-2 SomeWidget")
+        self.assertEqual(brief(self.root, prompt, 10), "")
+        self.assertEqual(brief(self.root, "nothing here"), "")
+
+    def test_brief_stdin(self):
+        (self.root / "module.py").write_text("class TargetClass: pass\n")
+        result = subprocess.run(
+            [sys.executable, "-m", "adaptive", str(self.root), "-", "--brief"],
+            input="TargetClass issue",
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertEqual(result.stdout, "module.py:1-1 TargetClass\n")

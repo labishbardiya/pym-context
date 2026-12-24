@@ -4,7 +4,7 @@ build-backend="setuptools.build_meta"
 
 [project]
 name="pym-context"
-version="0.4.0"
+version="0.4.1"
 requires-python=">=3.10"
 description="Adaptive local source retrieval for coding agents"
 readme="README.md"
@@ -27,4 +27,4 @@ context-meter="meter:main"
 context-find="context_find:main"
 
 [tool.setuptools]
-py-modules=["agent_setup","structure","source_files","adaptive","context_check","meter","context_find","hybrid","selection_state","rerank","cost_gate"]
+py-modules=["issue_brief","agent_setup","structure","source_files","adaptive","context_check","meter","context_find","hybrid","selection_state","rerank","cost_gate"]

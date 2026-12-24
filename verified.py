@@ -61,6 +61,21 @@ def capture(a):
     )
     env = dict(os.environ, CODEX_HOME=str(home))
     start = time.monotonic()
+    hint_count = 0
+    if a.brief:
+        if a.arm != "meter":
+            raise ValueError("--brief is only available for the meter arm")
+        hints = subprocess.check_output(
+            ["pym-context", ".", "-", "--brief"],
+            input=task["problem_statement"],
+            text=True,
+            cwd=root,
+            env=env,
+            timeout=90,
+        )
+        if hints:
+            prompt += "\n\nPossible source locations (verify against code):\n" + hints
+            hint_count = len(hints.splitlines())
     run = subprocess.run(
         cmd,
         check=False,
@@ -84,6 +99,8 @@ def capture(a):
     ]
     stats.update(
         commands=len(commands),
+        hint_count=hint_count,
+        pym_commands=sum("pym-context " in c for c in commands),
         meter_commands=sum("context-meter " in c for c in commands),
         rtk_commands=sum("rtk " in c for c in commands),
     )
@@ -164,6 +181,11 @@ if __name__ == "__main__":
     for field in ["task", "checkout", "home", "output"]:
         cap.add_argument(field, type=Path)
     cap.add_argument("--model", required=True)
+    cap.add_argument(
+        "--brief",
+        action="store_true",
+        help="Attach local issue locations to the meter prompt",
+    )
     cap.add_argument("--timeout", type=int, default=1800)
     sub.add_parser("summary").add_argument("output", type=Path)
     args = cli.parse_args()
