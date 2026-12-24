@@ -1,0 +1,34 @@
+name: Installed CLI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wheel:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.10", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build, install and test
+        run: |
+          python -m pip wheel --no-deps . -w dist
+          python -m pip install dist/*.whl
+          python -m unittest
+      - name: Run outside the source checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          pym-context --version
+          pym-context --instructions
+          pym-context "$GITHUB_WORKSPACE/selection_state.py" SelectionState.render | grep 'def render'
+          pym-context "$GITHUB_WORKSPACE" SelectionState.render --chars 80 | grep 'locations only'
+          context-cost "$GITHUB_WORKSPACE/results/focused-live.json" --baseline rtk --candidate focused --require-fresh

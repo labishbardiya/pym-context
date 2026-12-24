@@ -2,6 +2,7 @@
 
 import argparse
 import re
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 from hybrid import NoExactOwner, focused
@@ -56,12 +57,44 @@ def route(root, query, budget=DEFAULT_CHARS, limit=3):
     return "Candidate paths only. Verify before editing.\n" + "\n".join(map(str, paths))
 
 
+GUIDANCE = """Read known code directly. For uncertain Python owners, use pym-context ROOT Symbol or pym-context ROOT Class.method. Treat locations and ranked paths as hints. Verify the full relevant code, callers and tests before editing. Expand if uncertain. Reuse unchanged reads only while visible. Run focused tests and review the diff."""
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
-    parser.add_argument("query", nargs="?", default="")
-    parser.add_argument("--chars", type=int, default=DEFAULT_CHARS)
-    parser.add_argument("--limit", type=int, default=3)
+    try:
+        installed = version("pym-context")
+    except PackageNotFoundError:
+        installed = "source checkout"
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Examples: pym-context src Widget.render | pym-context module.py | pym-context . 'retry timeout'",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {installed}")
+    parser.add_argument(
+        "--instructions",
+        action="version",
+        version=GUIDANCE,
+        help="Print agent guidance without editing any files",
+    )
+    parser.add_argument("root", type=Path, help="Known file or narrow source directory")
+    parser.add_argument(
+        "query",
+        nargs="?",
+        default="",
+        help="Exact Python name, Class.method, or a quoted issue description for directory search",
+    )
+    parser.add_argument(
+        "--chars",
+        type=int,
+        default=DEFAULT_CHARS,
+        help="Source character budget before returning a location (default %(default)s)",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=3,
+        help="Maximum candidate paths (default %(default)s)",
+    )
     args = parser.parse_args()
     try:
         print(route(args.root, args.query, args.chars, args.limit))

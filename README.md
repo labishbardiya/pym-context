@@ -1,12 +1,22 @@
 # Pym Context
 
+[![Installed CLI](https://github.com/labishbardiya/pym-context/actions/workflows/package.yml/badge.svg)](https://github.com/labishbardiya/pym-context/actions/workflows/package.yml) [![Evidence benchmark](https://github.com/labishbardiya/pym-context/actions/workflows/bench.yml/badge.svg)](https://github.com/labishbardiya/pym-context/actions/workflows/bench.yml) [MIT license](LICENSE)
+
 Shrink coding-agent context. Keep the evidence.
 
 Pym Context is a local Python CLI for deciding how much code to read. It returns a whole small file, an exact definition, or locations you can inspect. It has no model calls, runtime dependencies or background index. It works with any agent that can use a shell.
 
 ## Quick start
 
-Use Python 3.10 or later. Run these commands from a clean directory.
+Install with Python 3.10 or later in an isolated environment. For a command available across projects, use pipx.
+
+```sh
+pipx install git+https://github.com/labishbardiya/pym-context.git
+pym-context --version
+pym-context --instructions
+```
+
+To try it without pipx, use a local checkout.
 
 ```sh
 git clone https://github.com/labishbardiya/pym-context.git
@@ -19,7 +29,17 @@ pym-context . SelectionState.render --chars 80
 pym-context . "cached receipt expiration"
 ```
 
-For use across projects, run `pipx install .` from this checkout. To try the [adaptive profile](profiles/auto.md), merge its guidance into your agent instructions. Installation leaves your settings alone. The experimental command `context-auto` remains an alias for `pym-context`.
+On Windows use `.venv\Scripts\Activate.ps1` in PowerShell. To remove a pipx installation, run `pipx uninstall pym-context`.
+
+## Use with coding agents
+
+Run `pym-context --instructions` and copy the guidance into your project’s `AGENTS.md`, `CLAUDE.md` or equivalent. Check that the agent can run `pym-context --version` in its shell. Installation leaves your settings alone. The experimental `context-auto` command remains an alias. [See example sessions and recovery instructions](docs/agents.md).
+
+A query such as `pym-context . SelectionState.render --chars 80` returns a location when the method exceeds the budget.
+
+```text
+selection_state.py:27-35 (locations only, read these ranges or increase --chars)
+```
 
 ## How adaptive reading works
 
@@ -52,26 +72,7 @@ context-cost results/fresh.json --baseline vanilla --candidate fresh --require-f
 
 Use `rtk` or `headroom` as the baseline to check another comparison. The flag requires a drop in uncached input both overall and on shared solves, alongside lower weighted cost per solve, no loss of previously solved issues and no increase in mean latency. A passing comparison merits replication. A single run cannot establish accuracy parity.
 
-## New in 0.2
-
-[Live paired runs](results/live.md) · [Learned ranking, local state and cache-sensitive evaluation](LAYERS.md) · [Candidate profile](profiles/ranked-batch.md)
-
-For known code, use direct reads. When the owner is unclear, start with `context-find src "issue identifiers" --mode ranked --paths`. Inspect callers and tests before editing. The classifier was trained on public source changes. It does not learn from personal files or send code to a service. Path discovery, session receipts and cost analysis are optional.
-
-## Try it
-
-Use Python 3.10+ inside this repository. The first command needs no installation.
-
-```sh
-python3 meter.py meter.py --symbol source
-python3 -m venv .venv
-.venv/bin/python -m pip install .
-.venv/bin/context-meter meter.py --symbol search
-.venv/bin/context-meter bench.py --match 'Evidence regression' -C 4
-printf '[{"status":"ok"},{"status":"failed","id":7}]' | .venv/bin/context-meter - --where status failed
-```
-
-For use in other projects, run `pipx install .` from this folder or add the virtual environment's bin directory to PATH. On Windows use .venv\Scripts. Start with the [batched reading instructions](profiles/batched.md) from our [two-task pilot](VERIFIED.md). Merge the guidance into an existing project or global instructions file if desired. Keep existing guidance. The CLI runs on demand. Installing it alone does not change any assistant's behavior.
+[Earlier paired runs](results/live.md) · [Ranking and session reuse](LAYERS.md) · [Research notes](RESEARCH.md)
 
 ## A practical reading loop
 
@@ -126,3 +127,7 @@ context-find src "unexpected handling of nested options" --mode complete
 - Wide preserves original excerpts and adds definitions. Adaptive expands some files in full. Balanced is an experimental low-token mode that lost relevant lines.
 - With `--digests`, each printed file block gets an identity on stderr. Pass `--seen HASH` once for each block you still have. Changed or shifted blocks return in full. Omit the flags when the previous text is unavailable. Digests confirm selected bytes only.
 - The CLI never edits the repository or auto-installs instructions. The optional analysis scripts read benchmark data and download archives. They are separate from the CLI.
+
+## Contributing
+
+[Development setup](CONTRIBUTING.md) · [Report a bug](https://github.com/labishbardiya/pym-context/issues/new/choose) · [Security and local data](SECURITY.md) · [MIT license](LICENSE)
