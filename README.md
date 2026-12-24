@@ -92,7 +92,17 @@ Use a known file and an exact, unqualified name. These readers select supported 
 
 The default source budget is 3,200 characters. It controls whether source is shown and never slices a function. Locations and ranked paths are navigation hints. Verify callers, imports, state and tests before editing. Inspect full files when behavior remains unclear. The discovery scope and Python limitations are documented in [Focused reads](FOCUSED.md).
 
-## Fresh input experiment
+## Live measurements
+
+[Adaptive profile benchmark](results/auto.md) · [Grading and controls](docs/benchmark.md) · [Local discovery benchmark](bench_discovery.py)
+
+On four Django issues, all profiles solved all four. The 0.3 guidance used 1.0% less fresh input than RTK but 16.0% more total tokens. None of those runs invoked the reader. This is a small comparison of agent behavior and does not establish savings from the retrieval code.
+
+```sh
+context-cost results/auto.json --baseline rtk --candidate auto --require-fresh
+```
+
+## Earlier fresh input experiments
 
 [Definition retrieval and test filtering](FOCUSED.md) · [Revised four-way results](results/focused.md)
 

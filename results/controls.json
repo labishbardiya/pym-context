@@ -340,5 +340,89 @@
       "missing": []
     },
     "base": "278881e37619278789942513916acafaa88d26f3"
+  },
+  "16901": {
+    "red": {
+      "passed": 6,
+      "required": 7,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.4978103330000003,
+      "missing": [
+        "test_filter_multiple (xor_lookups.tests.XorLookupsTests.test_filter_multiple)"
+      ]
+    },
+    "green": {
+      "passed": 7,
+      "required": 7,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.39595158300000044,
+      "missing": []
+    },
+    "base": "ee36e101e8f8c0acde4bb148b738ab7034e902a0"
+  },
+  "17029": {
+    "red": {
+      "passed": 43,
+      "required": 44,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.36466704200000777,
+      "missing": [
+        "test_clear_cache (apps.tests.AppsTests.test_clear_cache)"
+      ]
+    },
+    "green": {
+      "passed": 44,
+      "required": 44,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.3712202090000005,
+      "missing": []
+    },
+    "base": "953f29f700a60fc09b08b2c2270c12c447490c6a"
+  },
+  "16662": {
+    "red": {
+      "passed": 51,
+      "required": 52,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.466135874999992,
+      "missing": [
+        "#24155 - Tests ordering of imports."
+      ]
+    },
+    "green": {
+      "passed": 52,
+      "required": 52,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.36845408299998894,
+      "missing": []
+    },
+    "base": "0eb3e9bd754e4c9fac8b616b705178727fc8031e"
+  },
+  "16527": {
+    "red": {
+      "passed": 6,
+      "required": 7,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.6981735420000064,
+      "missing": [
+        "test_submit_row_save_as_new_add_permission_required (admin_views.test_templatetags.AdminTemplateTagsTest.test_submit_row_save_as_new_add_permission_required)"
+      ]
+    },
+    "green": {
+      "passed": 7,
+      "required": 7,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.7135584170000016,
+      "missing": []
+    },
+    "base": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31"
   }
 }
