@@ -5,9 +5,10 @@ import re
 from collections import Counter
 
 from context_find import WORD, terms
+from source_files import python_files
 
 
-def features(root, query):
+def features(root, query, *, files=None):
     title = terms(query.strip().splitlines()[0])
     words = terms(query)
     identifiers = {
@@ -17,18 +18,9 @@ def features(root, query):
     }
     docs = []
     df = Counter()
-    for p in sorted(root.rglob("*.py")):
-        if (
-            p.is_symlink()
-            or any(
-                i.startswith(".")
-                or i in {"venv", "build", "dist", "node_modules", "__pycache__"}
-                for i in p.relative_to(root).parts
-            )
-            or p.stat().st_size > 2_000_000
-        ):
-            continue
-        s = p.read_text(errors="replace")
+    if files is None:
+        files = ((p, p.read_text(errors="replace")) for p in python_files(root))
+    for p, s in files:
         counts = Counter(k for k in WORD.findall(s.lower()) if k in words)
         if not counts:
             continue
@@ -79,8 +71,8 @@ def dot(a, b):
     return sum(x * y for x, y in zip(a, b, strict=True))
 
 
-def learned(root, query, limit, weights):
-    rows = features(root, query)
+def learned(root, query, limit, weights, *, files=None):
+    rows = features(root, query, files=files)
     return sorted(rows, key=lambda p: dot(rows[p], weights), reverse=True)[:limit]
 
 

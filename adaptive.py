@@ -2,12 +2,15 @@
 
 import argparse
 import re
+import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
+from agent_setup import RULE
 from hybrid import NoExactOwner, focused
 from meter import chunks, source_ranges
 from rerank import WEIGHTS, learned
+from structure import LANGUAGES, declarations, outline
 
 # A rough character budget for deciding when to navigate instead of sending
 # source. A definition is always returned whole or represented by a location.
@@ -24,18 +27,29 @@ def select(path, text, ranges, budget):
     return f"{path}:{locations} (locations only, read these ranges or increase --chars)"
 
 
-def route(root, query, budget=DEFAULT_CHARS, limit=3):
+def route(root, query, budget=DEFAULT_CHARS, limit=3, *, show_outline=False):
     query = query.strip()
     if limit < 1 or budget < 1:
         raise ValueError("Use positive --limit and --chars")
     if root.is_symlink():
         raise ValueError("Use the real path")
+    if show_outline and (not root.is_file() or query):
+        raise ValueError("--outline requires a single file without a query")
     if root.is_file():
-        text = root.read_text()
+        text = root.read_text(encoding="utf-8")
+        if show_outline:
+            return outline(root, text, budget)
         if not query:
             if len(text) <= budget:
                 return f"{root} (full)\n{text}"
             return f"{root} ({len(text.splitlines())} lines, specify a symbol or increase --chars)"
+        if root.suffix.lower() in LANGUAGES:
+            spans = [(a, b) for name, a, b in declarations(root, text) if name == query]
+            if not spans:
+                raise ValueError(
+                    "No exact name. Inspect --outline or the file directly."
+                )
+            return select(root, text, spans, budget)
         return select(
             root, text, source_ranges(text, query.split(), deps=False), budget
         )
@@ -57,23 +71,24 @@ def route(root, query, budget=DEFAULT_CHARS, limit=3):
     return "Candidate paths only. Verify before editing.\n" + "\n".join(map(str, paths))
 
 
-GUIDANCE = """Read known code directly. For uncertain Python owners, use pym-context ROOT Symbol or pym-context ROOT Class.method. Treat locations and ranked paths as hints. Verify the full relevant code, callers and tests before editing. Expand if uncertain. Reuse unchanged reads only while visible. Run focused tests and review the diff."""
-
-
 def main():
+    if sys.argv[1:2] and sys.argv[1] in {"setup", "doctor", "remove"}:
+        from agent_setup import main as manage
+
+        return manage(sys.argv[1:])
     try:
         installed = version("pym-context")
     except PackageNotFoundError:
         installed = "source checkout"
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Examples: pym-context src Widget.render | pym-context module.py | pym-context . 'retry timeout'",
+        epilog="Agent setup: pym-context setup|doctor|remove --agent NAME. Examples: pym-context src Widget.render | pym-context module.py | pym-context . 'retry timeout'",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {installed}")
     parser.add_argument(
         "--instructions",
         action="version",
-        version=GUIDANCE,
+        version=RULE,
         help="Print agent guidance without editing any files",
     )
     parser.add_argument("root", type=Path, help="Known file or narrow source directory")
@@ -95,9 +110,18 @@ def main():
         default=3,
         help="Maximum candidate paths (default %(default)s)",
     )
+    parser.add_argument(
+        "--outline",
+        action="store_true",
+        help="List declaration names and line ranges for a known file",
+    )
     args = parser.parse_args()
     try:
-        print(route(args.root, args.query, args.chars, args.limit))
+        print(
+            route(
+                args.root, args.query, args.chars, args.limit, show_outline=args.outline
+            )
+        )
     except (ValueError, OSError, SyntaxError) as exc:
         parser.error(str(exc))
 

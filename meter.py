@@ -13,6 +13,7 @@ def source_ranges(text, names, deps=True, *, tree=None):
     if tree is None:
         tree = ast.parse(text)
     index = {}
+    parent_class = {}
     for node in tree.body:
         keys = []
         if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -29,6 +30,7 @@ def source_ranges(text, names, deps=True, *, tree=None):
             for member in node.body:
                 if isinstance(member, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     index.setdefault(f"{node.name}.{member.name}", []).append(member)
+                    parent_class[member] = node.name
         for key in keys:
             index.setdefault(key, []).append(node)
     missing = set(names) - index.keys()
@@ -42,11 +44,18 @@ def source_ranges(text, names, deps=True, *, tree=None):
                 continue
             selected.add(node)
             if deps:
-                todo.extend(
-                    n.id
-                    for n in ast.walk(node)
-                    if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
-                )
+                for reference in ast.walk(node):
+                    if isinstance(reference, ast.Name) and isinstance(
+                        reference.ctx, ast.Load
+                    ):
+                        todo.append(reference.id)
+                    elif (
+                        node in parent_class
+                        and isinstance(reference, ast.Attribute)
+                        and isinstance(reference.value, ast.Name)
+                        and reference.value.id in {"self", "cls"}
+                    ):
+                        todo.append(f"{parent_class[node]}.{reference.attr}")
     return [
         (
             min([n.lineno] + [d.lineno for d in getattr(n, "decorator_list", [])]) - 1,

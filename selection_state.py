@@ -24,13 +24,19 @@ class SelectionState:
             self.db.execute("DELETE FROM seen WHERE scope=?", (self.scope,))
         self.db.commit()
 
-    def render(self, path, block):
-        key = hashlib.sha256(block.encode()).hexdigest()
+    def render(self, path, block, *, source=None):
+        # A change outside a selection can invalidate imports and class state.
+        h = hashlib.sha256()
+        for data in (str(path), block, source if source is not None else block):
+            value = data.encode()
+            h.update(len(value).to_bytes(8, "big"))
+            h.update(value)
+        key = h.hexdigest()
         seen = self.db.execute(
             "SELECT stamp FROM seen WHERE scope=? AND block=?", (self.scope, key)
         ).fetchone()
         short = f"{path} (unchanged excerpt {key[:12]}, --refresh to recover)"
-        if seen and time.time() - seen[0] < 1800 and len(short) < len(block):
+        if seen and 0 <= time.time() - seen[0] < 1800 and len(short) < len(block):
             return short, None
         return block, key
 

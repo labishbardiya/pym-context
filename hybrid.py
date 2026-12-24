@@ -5,6 +5,7 @@ import re
 from collections import defaultdict
 
 from context_find import expand, rank, terms
+from source_files import python_files
 
 
 def symbols(root, issue):
@@ -45,17 +46,7 @@ def symbols(root, issue):
     }
     hits = defaultdict(list)
     df = defaultdict(set)
-    for path in sorted(root.rglob("*.py")):
-        if (
-            path.is_symlink()
-            or any(
-                p.startswith(".")
-                or p in {"node_modules", "venv", "__pycache__", "build", "dist"}
-                for p in path.relative_to(root).parts
-            )
-            or path.stat().st_size > 2000000
-        ):
-            continue
+    for path in python_files(root):
         text = path.read_text(errors="replace")
         if not names.intersection(terms(text)):
             continue
@@ -113,17 +104,7 @@ def focused(root, issue, limit, *, dependencies=True):
         re.MULTILINE,
     )
     candidates = []
-    for path in sorted(root.rglob("*.py")):
-        if (
-            path.is_symlink()
-            or any(
-                p.startswith(".")
-                or p in {"node_modules", "venv", "__pycache__", "build", "dist"}
-                for p in path.relative_to(root).parts
-            )
-            or path.stat().st_size > 2_000_000
-        ):
-            continue
+    for path in python_files(root):
         text = path.read_text(errors="replace")
         if not owners.issubset(pattern.findall(text)):
             continue
@@ -146,7 +127,18 @@ def focused(root, issue, limit, *, dependencies=True):
         )
     if len(candidates) > limit:
         try:
-            order = {p: i for i, p in enumerate(learned(root, issue, None, WEIGHTS))}
+            order = {
+                p: i
+                for i, p in enumerate(
+                    learned(
+                        root,
+                        issue,
+                        None,
+                        WEIGHTS,
+                        files=[(p, text) for p, text, _ in candidates],
+                    )
+                )
+            }
         except ValueError:
             order = {}
         candidates.sort(key=lambda row: order.get(row[0], len(order)))
@@ -264,17 +256,7 @@ def owner_reads(root, issue, limit):
     )[:60]
     rows = []
     freq = Counter()
-    for p in sorted(root.rglob("*.py")):
-        if (
-            p.is_symlink()
-            or any(
-                i.startswith(".")
-                or i in {"venv", "build", "dist", "node_modules", "__pycache__"}
-                for i in p.relative_to(root).parts
-            )
-            or p.stat().st_size > 2000000
-        ):
-            continue
+    for p in python_files(root):
         s = p.read_text(errors="replace").lower().replace("-", "_")
         matches = [k for k in words if k.replace("-", "_") in s]
         if matches:

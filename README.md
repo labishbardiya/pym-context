@@ -4,7 +4,7 @@
 
 Shrink coding-agent context. Keep the evidence.
 
-Pym Context is a local Python CLI for deciding how much code to read. It returns a whole small file, an exact definition, or locations you can inspect. It has no model calls, runtime dependencies or background index. It works with any agent that can use a shell.
+Pym Context is a local Python CLI for deciding how much code to read. It returns a whole small file, an exact definition, or locations you can inspect. The default installation needs no model calls, third-party runtime dependencies or background index. It works with any agent that can use a shell.
 
 ## Quick start
 
@@ -31,15 +31,54 @@ pym-context . "cached receipt expiration"
 
 On Windows use `.venv\Scripts\Activate.ps1` in PowerShell. To remove a pipx installation, run `pipx uninstall pym-context`.
 
-## Use with coding agents
+## Set up your agent
 
-Run `pym-context --instructions` and copy the guidance into your project’s `AGENTS.md`, `CLAUDE.md` or equivalent. Check that the agent can run `pym-context --version` in its shell. Installation leaves your settings alone. The experimental `context-auto` command remains an alias. [See example sessions and recovery instructions](docs/agents.md).
+From a project root, preview the change, apply it, then check the installation. Substitute an agent key from the table.
 
-A query such as `pym-context . SelectionState.render --chars 80` returns a location when the method exceeds the budget.
+```sh
+pym-context setup --agent codex --dry-run
+pym-context setup --agent codex
+pym-context doctor --agent codex
+```
+
+| Agent | Key | Agent | Key |
+|---|---|---|---|
+| Claude Code | `claude` | Codex | `codex` |
+| OpenCode | `opencode` | OpenClaw | `openclaw` |
+| Hermes | `hermes` | GitHub Copilot | `copilot` |
+| Pi Coding Agent | `pi` | Cursor | `cursor` |
+| Google Antigravity | `antigravity` | Grok Build | `grok` |
+| Devin Local | `devin` | All project targets | `all` |
+
+Setup adds project instructions. Nine targets share a single `AGENTS.md` block. Claude and Copilot use separate files. `pym-context remove --agent codex` removes the shared block for **all** agents reading that file. Preview removal with `--dry-run`. Installation alone changes no settings. [Target mappings, verification and removal](docs/agents.md)
+
+All installers have file-level tests. Live benchmark results cover Codex only. Each agent decides whether to invoke the CLI. Pym does not automatically intercept commands, replace compaction or record chats.
+
+## A first read
+
+```sh
+pym-context selection_state.py --outline
+pym-context . SelectionState.render --chars 80
+pym-context selection_state.py SelectionState.render
+```
+
+When the method exceeds the budget, the second query returns an inclusive range instead of a fragment.
 
 ```text
-selection_state.py:27-35 (locations only, read these ranges or increase --chars)
+selection_state.py:27-41 (locations only, read these ranges or increase --chars)
 ```
+
+## Optional language support
+
+Python files use the standard library. For JavaScript, JSX, TypeScript, TSX, Go and Rust, install the optional structural parser. In a checkout with your virtual environment active, run the following.
+
+```sh
+python -m pip install '.[syntax]'
+pym-context path/to/module.ts --outline
+pym-context path/to/module.ts myFunction
+```
+
+Use a known file and an exact, unqualified name. These readers select supported declarations by line. Inspect nearby attributes, comments, imports and same-name declarations as needed. Directory discovery and dependency expansion remain Python-only. [Design and upstream comparisons](docs/design.md)
 
 ## How adaptive reading works
 

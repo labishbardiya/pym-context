@@ -1,32 +1,58 @@
-# Agent setup
+# Set up a coding agent
 
-Pym Context runs in the coding agent's shell. Install it where the agent works, including inside a remote container if applicable. No API key or proxy is needed. Installation alone does not activate a hook.
+Pym Context is an on-demand CLI with an optional project instruction installer. It does not intercept your shell or alter model traffic. The instructions ask the agent to read known code directly, scope searches, check callers, keep regression coverage and investigate failures. You can inspect the [exact rule](../profiles/pym.md).
 
-## Try one query
+## One project
 
-Run these from the Pym Context checkout.
+Install the CLI in the environment where the agent's shell runs. Run these commands at the project root. The default scope is the current directory. To choose another directory, pass `--root PATH` to every command.
 
 ```sh
 pym-context --version
-pym-context . SelectionState.render --chars 80
-pym-context selection_state.py SelectionState.render
-context-meter selection_state.py --symbol SelectionState
+pym-context setup --agent codex --dry-run
+pym-context setup --agent codex
+pym-context doctor --agent codex
+git diff
+git status --short
 ```
 
-The first lookup gives the location. The second reads the method. The third includes the enclosing class and its local dependency definitions. In your own repository, use the narrowest directory containing the source.
+Inspect new files as well as tracked diffs. Start a new agent session. Ask the agent to run `pym-context --version`, locate a known method, then inspect its callers. Check the command log. For small, known files a direct read is usually simpler. A successful doctor check confirms the CLI is on PATH and the expected block exists. Only the host can confirm that it loaded or followed those instructions.
 
-## Add project guidance
+## Choose a target
 
-Run `pym-context --instructions` and review the text. Add it to an existing instruction file without replacing project rules. Codex projects can put it in `AGENTS.md`. Claude Code projects can use `CLAUDE.md`. Other shell-capable agents can use their project instructions. Start a new session and ask the agent to locate a method, show the command it used, and explain how the method is called. Look for the command in the session log. For small, known files a direct read is usually simpler.
+| Agent | Value for `--agent` | Project file | Host reference |
+|---|---|---|---|
+| Claude Code | `claude` | CLAUDE.md | [Memory](https://code.claude.com/docs/en/memory) |
+| Codex | `codex` | AGENTS.md | [Project guidance](https://developers.openai.com/codex/guides/agents-md/) |
+| OpenCode | `opencode` | AGENTS.md | [Instructions](https://opencode.ai/docs/instructions) |
+| OpenClaw | `openclaw` | AGENTS.md | [Agent workspace](https://docs.openclaw.ai/concepts/agent-workspace) |
+| Hermes | `hermes` | AGENTS.md | [Project initialization](https://github.com/NousResearch/hermes-agent/blob/main/hermes_cli/init_command.py) |
+| GitHub Copilot | `copilot` | .github/copilot-instructions.md | [Repository customization](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) |
+| Pi Coding Agent | `pi` | AGENTS.md | [Configuration](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md) |
+| Cursor | `cursor` | AGENTS.md | [Rules](https://cursor.com/docs/context/rules) |
+| Google Antigravity | `antigravity` | AGENTS.md | [Workspace rules](https://antigravity.google/docs/rules/) |
+| Grok Build | `grok` | AGENTS.md | [Grok agent](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-agent/README.md) |
+| Devin Local | `devin` | AGENTS.md | [Local customization](https://docs.devin.ai/desktop/devin-local/customizations) |
 
-## Recover missing context
+All eleven installer targets have local file and round-trip tests. Live model measurements cover Codex only. These integrations depend on each host's project instruction support and shell permissions. Use the configured workspace root for OpenClaw. For containers and remote agents install the CLI inside the worker. No cloud agent provisioning, native hooks, transcript access, or automatic compaction is included.
 
-- For a partial result, request the full file or increase `--chars`. Check the enclosing class, inherited behavior, imports and tests.
-- If multiple paths match, inspect each relevant path. Use `--limit` to expand the list. Dynamic names may need a normal text search.
-- If a receipt refers to an earlier excerpt that is no longer visible, rerun with `--refresh` and the same session ID or omit session reuse entirely.
-- If the CLI is missing, check the agent's PATH. A tool installed on the host may be absent in a container.
-- For non-Python code use `context-meter FILE --match REGEX -C 3` or your regular code search. Python symbol lookup does not parse other languages.
+## Shared files and removal
 
-## Turn it off
+`pym-context setup --agent all` writes three distinct files at most. Agents using AGENTS.md share one block. Removing that block via **any** of those agent names affects them all. Some hosts also read multiple instruction files. Check for duplicate guidance and higher-priority overrides. Use a single target when possible.
 
-Remove just the guidance you added. If you installed with pipx, run `pipx uninstall pym-context`. No background service is started. Optional digest receipts from `context-find --session` live under `~/.cache/context-meter/`.
+The installer rejects symlink targets and modified markers. Repeated setup leaves the original block in place. It checks all targets before writing and replaces each file individually. It does not claim transactional writes across files. Back up untracked files first. Edited blocks require manual review.
+
+```sh
+pym-context remove --agent codex --dry-run
+pym-context remove --agent codex
+# For a project configured with all targets
+pym-context remove --agent all
+```
+
+The remover preserves surrounding text. A file created by setup is deleted only when the block is the entire contents. An empty parent directory may remain. To opt out of file changes entirely, run `pym-context --instructions` and paste it into your preferred agent configuration. To remove the executable after removing the rules, use `pipx uninstall pym-context` for pipx installs.
+
+## Missing evidence
+
+- For partial output increase `--chars`, inspect the full file or use `context-meter FILE --symbol Class.method` for local Python dependencies. Check the enclosing class, inherited behavior, imports and tests.
+- If multiple paths match, inspect each relevant path. Use `--limit` for more. Dynamic names may need a normal text search.
+- For earlier excerpts no longer visible, run `context-find` with `--refresh` and the same session ID or omit session reuse entirely.
+- If a parser is unavailable or input is malformed, use raw source or `context-meter FILE --match REGEX -C 3`.

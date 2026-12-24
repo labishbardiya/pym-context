@@ -4,12 +4,15 @@ build-backend="setuptools.build_meta"
 
 [project]
 name="pym-context"
-version="0.3.0"
+version="0.4.0"
 requires-python=">=3.10"
 description="Adaptive local source retrieval for coding agents"
 readme="README.md"
 keywords=["context", "coding-agents", "retrieval", "cli"]
 license={text="MIT"}
+
+[project.optional-dependencies]
+syntax=["ast-grep-py>=0.51.4,<0.52"]
 
 [project.urls]
 Repository="https://github.com/labishbardiya/pym-context"
@@ -24,4 +27,4 @@ context-meter="meter:main"
 context-find="context_find:main"
 
 [tool.setuptools]
-py-modules=["adaptive","context_check","meter","context_find","hybrid","selection_state","rerank","cost_gate"]
+py-modules=["agent_setup","structure","source_files","adaptive","context_check","meter","context_find","hybrid","selection_state","rerank","cost_gate"]

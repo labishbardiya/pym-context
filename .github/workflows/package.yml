@@ -29,6 +29,23 @@ jobs:
         run: |
           pym-context --version
           pym-context --instructions
+          mkdir demo
+          pym-context setup --agent all --root demo
+          pym-context doctor --agent all --root demo
+          pym-context remove --agent all --root demo
+          test ! -f demo/AGENTS.md
           pym-context "$GITHUB_WORKSPACE/selection_state.py" SelectionState.render | grep 'def render'
           pym-context "$GITHUB_WORKSPACE" SelectionState.render --chars 80 | grep 'locations only'
           context-cost "$GITHUB_WORKSPACE/results/focused-live.json" --baseline rtk --candidate focused --require-fresh
+
+  optional-syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install '.[syntax]'
+          python -m unittest

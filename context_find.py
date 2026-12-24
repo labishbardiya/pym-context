@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from meter import chunks, digest
+from source_files import python_files
 
 WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]{2,}")
 
@@ -26,15 +27,7 @@ def rank(root, query, limit=3):
     keys = terms(query)
     df = Counter()
     docs = []
-    for path in sorted(root.rglob("*.py")):
-        if path.is_symlink() or any(
-            p.startswith(".")
-            or p in {"node_modules", "venv", "__pycache__", "build", "dist"}
-            for p in path.relative_to(root).parts
-        ):
-            continue
-        if path.stat().st_size > 2_000_000:
-            continue
+    for path in python_files(root):
         body = path.read_text(errors="replace")
         counts = Counter(t for t in WORD.findall(body.lower()) if t in keys)
         if counts:
@@ -179,7 +172,7 @@ def main():
                     continue
             if state:
                 try:
-                    block, stamp = state.render(path, block)
+                    block, stamp = state.render(path, block, source=text)
                     pending.append(stamp)
                 except sqlite3.Error:
                     print(
