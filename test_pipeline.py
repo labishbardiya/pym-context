@@ -195,3 +195,27 @@ class Pipeline(unittest.TestCase):
             check=True,
         )
         self.assertEqual(result.stdout, "module.py:1-1 TargetClass\n")
+
+    def test_upgrade_standard_and_preserve_user_edits(self):
+        from agent_setup import DIRECT, RULE
+
+        path = self.root / "AGENTS.md"
+        path.write_bytes(b"custom rules\r\n")
+        with contextlib.redirect_stdout(io.StringIO()):
+            manage(self.root, "codex", "setup")
+            before = path.read_bytes()
+            self.assertIn(RULE.encode(), before)
+            manage(self.root, "codex", "setup", True, profile="direct")
+            self.assertEqual(path.read_bytes(), before)
+            self.assertFalse(manage(self.root, "codex", "doctor", profile="direct"))
+            manage(self.root, "codex", "setup", profile="direct")
+            self.assertEqual(
+                path.read_bytes(), before.replace(RULE.encode(), DIRECT.encode())
+            )
+            self.assertTrue(manage(self.root, "codex", "setup"))
+            self.assertTrue(manage(self.root, "codex", "doctor", profile="direct"))
+            manage(self.root, "codex", "setup", profile="standard")
+            self.assertEqual(path.read_bytes(), before)
+            manage(self.root, "codex", "setup", profile="direct")
+            manage(self.root, "codex", "remove")
+            self.assertEqual(path.read_bytes(), b"custom rules\r\n")

@@ -424,5 +424,175 @@
       "missing": []
     },
     "base": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31"
+  },
+  "15572": {
+    "red": {
+      "passed": 10,
+      "required": 11,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.3464189580000001,
+      "missing": [
+        "test_template_dirs_ignore_empty_path (template_tests.test_autoreloader.TemplateReloadTests)"
+      ]
+    },
+    "green": {
+      "passed": 11,
+      "required": 11,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.3471252500000004,
+      "missing": []
+    },
+    "base": "0b31e024873681e187b574fe1c4afe5e48aeeecf"
+  },
+  "15863": {
+    "red": {
+      "passed": 9,
+      "required": 10,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.34519050000000107,
+      "missing": [
+        "test_inputs (template_tests.filter_tests.test_floatformat.FunctionTests)"
+      ]
+    },
+    "green": {
+      "passed": 10,
+      "required": 10,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.3426960840000106,
+      "missing": []
+    },
+    "base": "37c5b8c07be104fd5288cd87f101e48cb7a40298"
+  },
+  "16661": {
+    "red": {
+      "passed": 36,
+      "required": 37,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.4136331670000004,
+      "missing": [
+        "test_lookup_allowed_foreign_primary (modeladmin.tests.ModelAdminTests.test_lookup_allowed_foreign_primary)"
+      ]
+    },
+    "green": {
+      "passed": 37,
+      "required": 37,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.4051600829999984,
+      "missing": []
+    },
+    "base": "d687febce5868545f99974d2499a91f81a32fef5"
+  },
+  "16560": {
+    "red": {
+      "passed": 66,
+      "required": 74,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.5222338339999997,
+      "missing": [
+        "test_custom_violation_code_message (constraints.tests.BaseConstraintTests.test_custom_violation_code_message)",
+        "test_deconstruction (constraints.tests.BaseConstraintTests.test_deconstruction)",
+        "test_eq (constraints.tests.CheckConstraintTests.test_eq)"
+      ]
+    },
+    "green": {
+      "passed": 74,
+      "required": 74,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.4484218329999994,
+      "missing": []
+    },
+    "base": "51c9bb7cd16081133af4f0ab6d06572660309730"
+  },
+  "15814": {
+    "red": {
+      "passed": 29,
+      "required": 30,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.4829288749999705,
+      "missing": [
+        "test_select_related_only (proxy_models.tests.ProxyModelTests)"
+      ]
+    },
+    "green": {
+      "passed": 30,
+      "required": 30,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.4617414159999953,
+      "missing": []
+    },
+    "base": "5eb6a2b33d70b9889e1cafa12594ad6f80773d3a"
+  },
+  "16631": {
+    "red": {
+      "passed": 12,
+      "required": 13,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.43894475000001876,
+      "missing": [
+        "test_get_user_fallback_secret (auth_tests.test_basic.TestGetUser.test_get_user_fallback_secret)"
+      ]
+    },
+    "green": {
+      "passed": 13,
+      "required": 13,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.4757445830000506,
+      "missing": []
+    },
+    "base": "9b224579875e30203d079cc2fee83b116d98eb78"
+  },
+  "15851": {
+    "red": {
+      "passed": 8,
+      "required": 9,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.37731866699994043,
+      "missing": [
+        "test_parameters (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)"
+      ]
+    },
+    "green": {
+      "passed": 9,
+      "required": 9,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.36250858400001107,
+      "missing": []
+    },
+    "base": "b4817d20b9e55df30be0b1b2ca8c8bb6d61aab07"
+  },
+  "16100": {
+    "red": {
+      "passed": 59,
+      "required": 60,
+      "fail_reproduced": true,
+      "solved": false,
+      "seconds": 0.6951442920000002,
+      "missing": [
+        "test_list_editable_atomicity (admin_changelist.tests.ChangeListTests)"
+      ]
+    },
+    "green": {
+      "passed": 60,
+      "required": 60,
+      "fail_reproduced": false,
+      "solved": true,
+      "seconds": 0.6645527500000004,
+      "missing": []
+    },
+    "base": "c6350d594c359151ee17b0c4f354bb44f28ff69e"
   }
 }

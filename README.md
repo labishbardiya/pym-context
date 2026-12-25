@@ -50,7 +50,7 @@ pym-context doctor --agent codex
 | Google Antigravity | `antigravity` | Grok Build | `grok` |
 | Devin Local | `devin` | All project targets | `all` |
 
-Setup adds project instructions. Nine targets share a single `AGENTS.md` block. Claude and Copilot use separate files. `pym-context remove --agent codex` removes the shared block for **all** agents reading that file. Preview removal with `--dry-run`. Installation alone changes no settings. [Target mappings, verification and removal](docs/agents.md)
+Use `--profile direct` with setup to select [direct-read guidance](profiles/auto.md) instead of the standard block. Setup adds project instructions. Nine targets share a single `AGENTS.md` block. Claude and Copilot use separate files. `pym-context remove --agent codex` removes the shared block for **all** agents reading that file. Preview removal with `--dry-run`. Installation alone changes no settings. [Target mappings, verification and removal](docs/agents.md)
 
 All installers have file-level tests. Live benchmark results cover Codex only. Each agent decides whether to invoke the CLI. Pym does not automatically intercept commands, replace compaction or record chats.
 
@@ -103,9 +103,17 @@ The default source budget is 3,200 characters. It controls whether source is sho
 
 ## Live measurements
 
-[Adaptive profile benchmark](results/auto.md) · [Grading and controls](docs/benchmark.md) · [Local discovery benchmark](bench_discovery.py)
+[All 12 matched issues](results/adaptive.md) · [Grading and controls](docs/benchmark.md) · [Local discovery benchmark](bench_discovery.py)
 
-On four Django issues, all profiles solved all four. The 0.3 guidance used 1.0% less fresh input than RTK but 16.0% more total tokens. None of those runs invoked the reader. This is a small comparison of agent behavior and does not establish savings from the retrieval code.
+Fresh input means uncached input. Each profile ran on four different Django issues from SWE-bench Verified. Negative changes mean less fresh input than RTK on those same issues.
+
+| Profile | Pym solves | Pym fresh | RTK fresh | Change vs RTK |
+|---|---:|---:|---:|---:|
+| [auto](results/auto.md) | 4/4 | 32,031 | 32,364 | -1.0% |
+| [pym](results/pym.md) | 4/4 | 34,780 | 31,746 | +9.6% |
+| [brief](results/brief.md) | 4/4 | 52,335 | 46,934 | +11.5% |
+
+These are small, native test runs. No configuration consistently beats RTK. The direct-read profile had a narrow advantage in fresh input and used more total tokens. The automatic issue map remains opt-in. Use the local evidence tools where they save a broad read and check costs on your own workload.
 
 ```sh
 context-cost results/auto.json --baseline rtk --candidate auto --require-fresh

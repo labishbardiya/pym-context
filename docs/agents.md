@@ -17,6 +17,18 @@ git status --short
 
 Inspect new files as well as tracked diffs. Start a new agent session. Ask the agent to run `pym-context --version`, locate a known method, then inspect its callers. Check the command log. For small, known files a direct read is usually simpler. A successful doctor check confirms the CLI is on PATH and the expected block exists. Only the host can confirm that it loaded or followed those instructions.
 
+## Choose a profile
+
+The default on a new installation is `standard`. To use the [direct-read profile](../profiles/auto.md), which points to the same CLI through its `context-auto` alias, run the following commands.
+
+```sh
+pym-context setup --agent codex --profile direct --dry-run
+pym-context setup --agent codex --profile direct
+pym-context doctor --agent codex --profile direct
+```
+
+Change back with `--profile standard`. Omitting the option preserves existing managed guidance. The switch replaces only a recognized, unmodified block. It affects every agent reading that file. Neither profile enables automatic issue-map injection. The [live runs](../results/adaptive.md) were small and used isolated configurations. They do not estimate savings with overlapping global instructions or hooks.
+
 ## Choose a target
 
 | Agent | Value for `--agent` | Project file | Host reference |

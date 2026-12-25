@@ -1,0 +1,414 @@
+{
+  "vanilla": {
+    "django__django-15572": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0
+      },
+      "input_tokens": 79547,
+      "cached_input_tokens": 73129,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 615,
+      "reasoning_output_tokens": 10,
+      "total": 80162,
+      "seconds": 31.906409250000003,
+      "commands": 5,
+      "find_calls": 0,
+      "grade": {
+        "passed": 11,
+        "required": 11,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.36950270799999885,
+        "missing": []
+      },
+      "patch_sha256": "63cbe63086a07926ac415917c9201b9fd4e0c38088123394179f61e73efec83b"
+    },
+    "django__django-15863": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0
+      },
+      "input_tokens": 105703,
+      "cached_input_tokens": 97389,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 711,
+      "reasoning_output_tokens": 16,
+      "total": 106414,
+      "seconds": 35.68972466700001,
+      "commands": 6,
+      "find_calls": 0,
+      "grade": {
+        "passed": 10,
+        "required": 10,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.3435572079999929,
+        "missing": []
+      },
+      "patch_sha256": "df90fb372dea637d62a81579774681841e684fbb6be3d57d934a7c6547ebf685"
+    },
+    "django__django-16661": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0
+      },
+      "input_tokens": 132760,
+      "cached_input_tokens": 124157,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1070,
+      "reasoning_output_tokens": 64,
+      "total": 133830,
+      "seconds": 46.327065375000075,
+      "commands": 7,
+      "find_calls": 0,
+      "grade": {
+        "passed": 37,
+        "required": 37,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.4301487499999439,
+        "missing": []
+      },
+      "patch_sha256": "5c7e955948b266cf35b67592849c5444772dd8e5ddac6ba5000e286588059cde"
+    },
+    "django__django-16100": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0
+      },
+      "input_tokens": 84139,
+      "cached_input_tokens": 76323,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 934,
+      "reasoning_output_tokens": 25,
+      "total": 85073,
+      "seconds": 41.487892167,
+      "commands": 4,
+      "find_calls": 0,
+      "grade": {
+        "passed": 60,
+        "required": 60,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.6669492910000088,
+        "missing": []
+      },
+      "patch_sha256": "2b67235f82ab2a494698acf5be209df87d6c83f471ec2af89b718edb0980d6c6"
+    }
+  },
+  "rtk": {
+    "django__django-15572": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0,
+        "hooks": 0,
+        "db": [],
+        "rewrites": 3
+      },
+      "input_tokens": 68794,
+      "cached_input_tokens": 61806,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 547,
+      "reasoning_output_tokens": 0,
+      "total": 69341,
+      "seconds": 29.495804416999995,
+      "commands": 4,
+      "find_calls": 0,
+      "grade": {
+        "passed": 11,
+        "required": 11,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.34126679100000956,
+        "missing": []
+      },
+      "patch_sha256": "10047b7d3b79a04ca83aab973ad522a043a518aef99e7940ac4536793d3529d1"
+    },
+    "django__django-15863": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0,
+        "hooks": 0,
+        "db": [],
+        "rewrites": 2
+      },
+      "input_tokens": 73007,
+      "cached_input_tokens": 65188,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 520,
+      "reasoning_output_tokens": 12,
+      "total": 73527,
+      "seconds": 29.14880520899999,
+      "commands": 4,
+      "find_calls": 0,
+      "grade": {
+        "passed": 10,
+        "required": 10,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.3472835839999959,
+        "missing": []
+      },
+      "patch_sha256": "df90fb372dea637d62a81579774681841e684fbb6be3d57d934a7c6547ebf685"
+    },
+    "django__django-16661": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0,
+        "hooks": 0,
+        "db": [],
+        "rewrites": 3
+      },
+      "input_tokens": 117036,
+      "cached_input_tokens": 108376,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1271,
+      "reasoning_output_tokens": 63,
+      "total": 118307,
+      "seconds": 48.456451166999955,
+      "commands": 6,
+      "find_calls": 0,
+      "grade": {
+        "passed": 37,
+        "required": 37,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.4236380840000038,
+        "missing": []
+      },
+      "patch_sha256": "97d59c34a8977a73279b2eed3c3b50bd12b8afc98685bacd5118783b14e0ded3"
+    },
+    "django__django-16100": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0,
+        "hooks": 0,
+        "db": [],
+        "rewrites": 5
+      },
+      "input_tokens": 116193,
+      "cached_input_tokens": 107914,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1111,
+      "reasoning_output_tokens": 48,
+      "total": 117304,
+      "seconds": 47.629733625,
+      "commands": 6,
+      "find_calls": 0,
+      "grade": {
+        "passed": 60,
+        "required": 60,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.6629368330000034,
+        "missing": []
+      },
+      "patch_sha256": "83953658a1ff4b332b0f208e0183be93340f8589ca9633c36fd86d5ea11294a7"
+    }
+  },
+  "headroom": {
+    "django__django-15572": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0,
+        "responses": 28,
+        "compressed": 7
+      },
+      "input_tokens": 95334,
+      "cached_input_tokens": 80520,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 710,
+      "reasoning_output_tokens": 15,
+      "total": 96044,
+      "seconds": 37.25158529100001,
+      "commands": 6,
+      "find_calls": 0,
+      "grade": {
+        "passed": 11,
+        "required": 11,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.3384563750000211,
+        "missing": []
+      },
+      "patch_sha256": "96eceef90324cc4deff02a8ef3019dcae8972c3dd6ba706b25d6e07b645260e0"
+    },
+    "django__django-15863": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0,
+        "responses": 56,
+        "compressed": 14
+      },
+      "input_tokens": 211990,
+      "cached_input_tokens": 194866,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1315,
+      "reasoning_output_tokens": 47,
+      "total": 213305,
+      "seconds": 81.611960208,
+      "commands": 11,
+      "find_calls": 0,
+      "grade": {
+        "passed": 10,
+        "required": 10,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.444740749999994,
+        "missing": []
+      },
+      "patch_sha256": "3abad4ad9501f9c467edf12d84d2d01cc7d85bc64ef8d4aa3e493c59377d9fbb"
+    },
+    "django__django-16661": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0,
+        "responses": 36,
+        "compressed": 9
+      },
+      "input_tokens": 128583,
+      "cached_input_tokens": 112483,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1205,
+      "reasoning_output_tokens": 96,
+      "total": 129788,
+      "seconds": 50.346026625000036,
+      "commands": 7,
+      "find_calls": 0,
+      "grade": {
+        "passed": 37,
+        "required": 37,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.4226428750000082,
+        "missing": []
+      },
+      "patch_sha256": "b1864136b9f700cf856a1af251c046ca5f2fd6af3b0478587b7fefd28cd7a20e"
+    },
+    "django__django-16100": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0,
+        "responses": 40,
+        "compressed": 10
+      },
+      "input_tokens": 145978,
+      "cached_input_tokens": 129493,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1231,
+      "reasoning_output_tokens": 23,
+      "total": 147209,
+      "seconds": 51.477759290999984,
+      "commands": 8,
+      "find_calls": 0,
+      "grade": {
+        "passed": 60,
+        "required": 60,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.6662651660000165,
+        "missing": []
+      },
+      "patch_sha256": "081195f27c634d0daaaf3cd9675ef624024c822b591ebfa9b1a086b7c0cc20d1"
+    }
+  },
+  "pym": {
+    "django__django-15572": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0
+      },
+      "input_tokens": 123676,
+      "cached_input_tokens": 114296,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 673,
+      "reasoning_output_tokens": 0,
+      "total": 124349,
+      "seconds": 41.497102375,
+      "commands": 7,
+      "find_calls": 0,
+      "grade": {
+        "passed": 11,
+        "required": 11,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.33595183299999576,
+        "missing": []
+      },
+      "patch_sha256": "c9a413bd07bd580362dac5ccd4b814e82fc92db73e50c46474e6a357e5e11570"
+    },
+    "django__django-15863": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0
+      },
+      "input_tokens": 119114,
+      "cached_input_tokens": 110828,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1010,
+      "reasoning_output_tokens": 71,
+      "total": 120124,
+      "seconds": 48.14811958299998,
+      "commands": 7,
+      "find_calls": 0,
+      "grade": {
+        "passed": 10,
+        "required": 10,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.34239270800003396,
+        "missing": []
+      },
+      "patch_sha256": "cdbdb95c671502c3941b2cf9e0794aa70790e8f06f3c2741fc9877661ef7dee4"
+    },
+    "django__django-16661": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0
+      },
+      "input_tokens": 131804,
+      "cached_input_tokens": 123181,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1325,
+      "reasoning_output_tokens": 91,
+      "total": 133129,
+      "seconds": 52.404269166999995,
+      "commands": 7,
+      "find_calls": 0,
+      "grade": {
+        "passed": 37,
+        "required": 37,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.42753400000003694,
+        "missing": []
+      },
+      "patch_sha256": "71ad19bde2553717e3a2f324e28ee41221444fb99489b6ff9e3efced7bea3b91"
+    },
+    "django__django-16100": {
+      "evidence": {
+        "pym_calls": 0,
+        "check_calls": 0
+      },
+      "input_tokens": 130763,
+      "cached_input_tokens": 122272,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1259,
+      "reasoning_output_tokens": 12,
+      "total": 132022,
+      "seconds": 49.26317725,
+      "commands": 7,
+      "find_calls": 0,
+      "grade": {
+        "passed": 60,
+        "required": 60,
+        "fail_reproduced": false,
+        "solved": true,
+        "seconds": 0.6659504169999977,
+        "missing": []
+      },
+      "patch_sha256": "1d40312afee3cad143f376769ccaee62dbc096ec56f403649d0a576ab682385f"
+    }
+  }
+}
